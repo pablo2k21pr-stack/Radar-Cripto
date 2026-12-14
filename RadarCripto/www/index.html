@@ -20,6 +20,7 @@
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f4f6f9;--panel:#fff;--panel2:#f0f3f7;--line:#dde3ea;--ink:#0f1720;--mute:#5d6b7a;--up:#0a9d63;--dn:#d6283a;--acc:#c79100;--blue:#1f5fd6}}
 :root[data-theme=light]{--bg:#f4f6f9;--panel:#fff;--panel2:#f0f3f7;--line:#dde3ea;--ink:#0f1720;--mute:#5d6b7a;--up:#0a9d63;--dn:#d6283a;--acc:#c79100;--blue:#1f5fd6}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
@@ -228,12 +229,20 @@ nav.tabbar{grid-template-columns:repeat(4,1fr)!important}
 </section>
 <dialog id="dlg">
   <form method="dialog" id="cfgform">
-    <h3>✦ Analista de IA</h3>
-    <p>A IA lê o gráfico, os indicadores, as figuras e as notícias e explica se vale entrar. Ela usa a API do Claude, da Anthropic, que é paga por uso (em geral centavos de dólar por análise).</p>
-    <ol><li>Crie uma conta em console.anthropic.com e adicione créditos.</li><li>Em "API Keys", crie uma chave e cole aqui.</li></ol>
-    <label>Chave da API<input id="iakey" type="password" autocomplete="off" placeholder="sk-ant-..."></label>
-    <label>Modelo<select id="iamodel"><option value="claude-haiku-5-5">Haiku: rápido e barato</option><option value="claude-sonnet-5-5">Sonnet: análise mais profunda</option></select></label>
-    <p class="mini">A chave fica salva só neste aparelho e vai direto para a Anthropic.</p>
+    <h3>✦ Inteligência artificial</h3>
+    <p>A IA lê o gráfico, os indicadores, as figuras e as notícias, explica se vale entrar e conversa com você.</p>
+    <label>Qual IA usar<select id="iaprov"><option value="gemini">Google Gemini (grátis)</option><option value="claude">Claude, da Anthropic (pago por uso)</option></select></label>
+    <div id="cfg-gemini">
+      <ol><li>Abra aistudio.google.com e entre com sua conta Google.</li><li>Toque em "Get API key" e depois em "Create API key".</li><li>Copie a chave (começa com AIza) e cole aqui.</li></ol>
+      <label>Chave do Gemini<input id="gemkey" type="password" autocomplete="off" placeholder="AIza..."></label>
+      <p class="mini">O plano grátis tem um limite diário de uso, suficiente para uso pessoal. No plano grátis, o Google pode usar as perguntas para melhorar os produtos dele.</p>
+    </div>
+    <div id="cfg-claude" hidden>
+      <ol><li>Crie uma conta em console.anthropic.com e adicione créditos.</li><li>Em "API Keys", crie uma chave e cole aqui.</li></ol>
+      <label>Chave do Claude<input id="iakey" type="password" autocomplete="off" placeholder="sk-ant-..."></label>
+      <label>Modelo<select id="iamodel"><option value="claude-haiku-5-5">Haiku: rápido e barato</option><option value="claude-sonnet-5-5">Sonnet: análise mais profunda</option></select></label>
+    </div>
+    <p class="mini">A chave fica salva só neste aparelho.</p>
     <h3 style="margin-top:14px">🔔 Alertas no celular</h3>
     <label>Avisar quando a força for de pelo menos<select id="alertamin"><option value="50">50%</option><option value="60">60%</option><option value="70">70% (recomendado)</option><option value="80">80%</option><option value="90">90%</option></select></label>
     <label class="chk"><input type="checkbox" id="iaalerta"> A IA confere cada sinal antes de avisar e descarta os que ela mandaria evitar</label>
@@ -413,14 +422,39 @@ async function escanear(){
 /* ---------- analista de IA (API do Claude) ---------- */
 const cacheIA={};
 const SYS="Você é um analista técnico de criptomoedas experiente, conversando com um trader brasileiro iniciante que opera na Binance. Responda em português do Brasil, simples e direto, sem markdown (nada de #, *, listas com traço ou tabelas). Use exatamente estas seções, cada uma começando numa linha própria com o título em maiúsculas seguido de dois-pontos: VEREDITO, POR QUÊ, NOTÍCIAS, RISCOS, O QUE CONFIRMA, O QUE INVALIDA, PLANO. No VEREDITO escreva só ENTRAR, AGUARDAR CONFIRMAÇÃO ou EVITAR, mais a confiança de 0 a 100%. Baseie-se só nos dados recebidos; se forem fracos ou contraditórios, diga isso. Lembre que venda (short) só é possível em Futuros ou Margem. Nunca prometa lucro. Termine com uma frase curta lembrando que é análise educacional, não recomendação de investimento.";
+const prov=()=>load("iaprov","gemini"),temChave=()=>!!load(prov()==="claude"?"iakey":"gemkey","");
 async function perguntarIA(system,user,max=1000){
-  const key=load("iakey","");
-  if(!key){abrirCfg();throw new Error("Configure a chave da IA no botão ✦ IA.")}
-  let r;try{r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-    body:JSON.stringify({model:load("iamodel","claude-haiku-5-5"),max_tokens:max,system,messages:Array.isArray(user)?user:[{role:"user",content:user}]})})}catch(e){throw new Error("Sem conexão com a IA.")}
+  const msgs=Array.isArray(user)?user:[{role:"user",content:user}];
+  if(!temChave()){abrirCfg();throw new Error("Configure a chave da IA em Ajustes (o Gemini é grátis).")}
+  return prov()==="claude"?claudeIA(system,msgs,max):geminiIA(system,msgs,max);
+}
+async function claudeIA(system,msgs,max){
+  let r;try{r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":load("iakey",""),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+    body:JSON.stringify({model:load("iamodel","claude-haiku-5-5"),max_tokens:max,system,messages:msgs})})}catch(e){throw new Error("Sem conexão com a IA.")}
   const j=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(r.status===401?"Chave da IA inválida. Confira no botão ✦ IA.":r.status===429?"Limite da IA atingido. Tente de novo em instantes.":r.status===400&&/credit/i.test(j.error?.message||"")?"Sua conta da Anthropic está sem créditos.":(j.error?.message||"Erro da IA ("+r.status+")"));
+  if(!r.ok)throw new Error(r.status===401?"Chave do Claude inválida. Confira em Ajustes.":r.status===429?"Limite da IA atingido. Tente de novo em instantes.":r.status===400&&/credit/i.test(j.error?.message||"")?"Sua conta da Anthropic está sem créditos.":(j.error?.message||"Erro da IA ("+r.status+")"));
   return(j.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("\n").trim();
+}
+const GEM="https://generativelanguage.googleapis.com/v1beta";
+async function geminiModelo(key,forcar){
+  if(!forcar)return load("gemmodel","gemini-flash-latest");
+  try{const r=await fetch(`${GEM}/models?pageSize=200`,{headers:{"x-goog-api-key":key}}),j=await r.json();
+    const ok=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")&&/flash/i.test(m.name)&&!/image|tts|audio|live|embed|preview|exp/i.test(m.name)).map(m=>m.name.replace("models/",""));
+    const pick=ok.find(n=>!/lite/.test(n))||ok[0];if(pick){save("gemmodel",pick);return pick}}catch(e){}
+  return null;
+}
+async function geminiIA(system,msgs,max,tent=0){
+  const key=load("gemkey",""),model=await geminiModelo(key,tent>0);
+  if(!model)throw new Error("Não achei um modelo Gemini disponível para a sua chave.");
+  let r;try{r=await fetch(`${GEM}/models/${model}:generateContent`,{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":key},
+    body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:msgs.map(m=>({role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]})),generationConfig:{maxOutputTokens:max*4+2048,temperature:.4}})})}catch(e){throw new Error("Sem conexão com a IA.")}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const m=j.error?.message||"";
+    if((r.status===404||/not found|not supported/i.test(m))&&tent===0)return geminiIA(system,msgs,max,1);
+    throw new Error(/API_KEY_INVALID|API key not valid/i.test(m)||r.status===403?"Chave do Gemini inválida. Confira em Ajustes.":r.status===429?"Limite grátis do Gemini atingido por agora. Tente de novo mais tarde.":(m||"Erro da IA ("+r.status+")"))}
+  const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>p.text&&!p.thought).map(p=>p.text).join("").trim();
+  if(!t)throw new Error(j.candidates?.[0]?.finishReason==="SAFETY"?"A IA não quis responder essa pergunta.":"A IA não respondeu. Tente de novo.");
+  return t;
 }
 function mostrarIA(el,txt,cache){
   el.hidden=false;el.textContent="";let atualSec=null;
@@ -457,7 +491,8 @@ async function iaTop(){
   catch(e){el.innerHTML="";const s=document.createElement("div");s.className="err";s.textContent=e.message;el.append(s)}
   bt.disabled=false;
 }
-function abrirCfg(){$("alertamin").value=load("alertamin","70");$("iaalerta").checked=load("iaalerta","1")==="1";$("iakey").value=load("iakey","");$("iamodel").value=load("iamodel","claude-haiku-5-5");try{$("dlg").showModal()}catch(e){$("dlg").setAttribute("open","")}}
+function mostraProv(){const c=$("iaprov").value==="claude";$("cfg-claude").hidden=!c;$("cfg-gemini").hidden=c}
+function abrirCfg(){$("iaprov").value=prov();$("gemkey").value=load("gemkey","");mostraProv();$("alertamin").value=load("alertamin","70");$("iaalerta").checked=load("iaalerta","1")==="1";$("iakey").value=load("iakey","");$("iamodel").value=load("iamodel","claude-haiku-5-5");try{$("dlg").showModal()}catch(e){$("dlg").setAttribute("open","")}}
 
 /* ---------- backtest: quantas vezes a estratégia acertou neste gráfico ---------- */
 async function backtest(d){
@@ -576,7 +611,7 @@ async function avisar(forcar){
   for(const s of novos){
     avisados[s.s+tf]=agora;const up=s.A.p>0,pl=s.A.plano;let ia="",hist="";
     try{if(!s.bt){s.bt=await backtest(await candles(s.s,1000))}if(s.bt.n>=8&&s.bt.taxa<40)continue;if(s.bt.n)hist=` · histórico ${s.bt.taxa}% em ${s.bt.n}`}catch(e){}
-    if(load("iaalerta","1")==="1"&&load("iakey","")){
+    if(load("iaalerta","1")==="1"&&temChave()){
       try{s.news=s.news||await newsDe(s.b);ia=(await perguntarIA(SYS_ALERTA,"Sinal:\n"+contexto(s),120)).split("\n")[0].trim();
         cacheIA[s.s+tf+s.A.quando+"_alerta"]=ia;if(/^EVITAR/i.test(ia))continue}catch(e){ia=""}
     }
@@ -795,7 +830,8 @@ $("gsugs").innerHTML=GSUGS.map(q=>`<button type="button" class="chip" data-q="${
 $("gsugs").onclick=e=>{const c=e.target.closest("[data-q]");if(c)conversarGeral(c.dataset.q)};
 $("gaskf").onsubmit=e=>{e.preventDefault();conversarGeral($("gaskq").value)};
 $("gmic").onclick=()=>ouvir("gmic",conversarGeral);$("iatop").onclick=iaTop;
-$("iasave").onclick=()=>{save("iakey",$("iakey").value.trim());save("iamodel",$("iamodel").value);save("alertamin",$("alertamin").value);save("iaalerta",$("iaalerta").checked?"1":"0")};
+$("iaprov").onchange=mostraProv;
+$("iasave").onclick=()=>{save("iaprov",$("iaprov").value);if($("gemkey").value.trim()!==load("gemkey",""))save("gemmodel","gemini-flash-latest");save("gemkey",$("gemkey").value.trim());save("iakey",$("iakey").value.trim());save("iamodel",$("iamodel").value);save("alertamin",$("alertamin").value);save("iaalerta",$("iaalerta").checked?"1":"0")};
 $("testealerta").onclick=testarAlerta;
 $("voltar").onclick=()=>{document.body.classList.remove("vendo")};
 const aba=t=>{[...$("tabbar").children].forEach(b=>b.setAttribute("aria-current",b.dataset.tab===t))};
