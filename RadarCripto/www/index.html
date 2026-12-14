@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2214%2014%2080%2080%22%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2218%22%20fill%3D%22%230b0e13%22/%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2254%22%20r%3D%2231%22%20fill%3D%22none%22%20stroke%3D%22%23f0b90b%22%20stroke-width%3D%225%22%20stroke-dasharray%3D%22150%2045%22%20stroke-linecap%3D%22round%22%20transform%3D%22rotate%28-60%2054%2054%29%22/%3E%3Cline%20x1%3D%2240%22%20y1%3D%2252%22%20x2%3D%2240%22%20y2%3D%2272%22%20stroke%3D%22%23ea3943%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2256%22%20width%3D%228%22%20height%3D%2211%22%20rx%3D%221.2%22%20fill%3D%22%23ea3943%22/%3E%3Cline%20x1%3D%2252%22%20y1%3D%2244%22%20x2%3D%2252%22%20y2%3D%2266%22%20stroke%3D%22%2316c784%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2248%22%20width%3D%228%22%20height%3D%2213%22%20rx%3D%221.2%22%20fill%3D%22%2316c784%22/%3E%3Cline%20x1%3D%2264%22%20y1%3D%2234%22%20x2%3D%2264%22%20y2%3D%2258%22%20stroke%3D%22%2316c784%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2238%22%20width%3D%228%22%20height%3D%2215%22%20rx%3D%221.2%22%20fill%3D%22%2316c784%22/%3E%3Cpath%20d%3D%22M34%2070%20L46%2058%20L54%2062%20L70%2042M63%2041%20L71%2041%20L71%2049%22%20fill%3D%22none%22%20stroke%3D%22%23f0b90b%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Radar Cripto</title>
+<title>Swart AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +39,7 @@ h1{font:700 20px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0
 .fita{display:flex;gap:18px;margin-top:8px;font-size:13px;overflow-x:auto;scrollbar-width:none;color:var(--mute)}
 .fita::-webkit-scrollbar{display:none}
 .fita span{white-space:nowrap;display:inline-flex;align-items:baseline;gap:2px}.fita em{font-style:normal}
-@media(max-width:420px){h1{display:none}}.fita b{color:var(--ink);font-weight:600;margin:0 4px}
+@media(max-width:520px){.logo{order:0}#cfg{order:1}#scan{order:2}#tfs{order:3;width:100%;justify-content:space-between}#tfs .chip{flex:1}h1{font-size:18px}}.fita b{color:var(--ink);font-weight:600;margin:0 4px}
 .row2{display:flex;gap:8px;margin-top:8px}
 .row2 input{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;min-height:40px}
 .prog{height:2px;background:var(--line);margin-top:8px;overflow:hidden}
@@ -54,7 +55,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .card:hover,.card.sel{background:var(--panel)}
 .card.sel{border-left-color:var(--acc)}
 .tag{font:700 11px/1 Inter,sans-serif;padding:5px 7px;border-radius:6px;color:#fff;letter-spacing:.02em}
-.tag.bu{background:var(--up)}.tag.bd{background:var(--dn)}
+.tag.bu{background:var(--up)}.tag.bd{background:var(--dn)}.tag.bn{background:var(--line);color:var(--mute)}
 .sym{font:600 16px/1.2 "Inter Tight",Inter,sans-serif}
 .sym small{color:var(--mute);font:500 12px Inter,sans-serif}
 .cp{text-align:right;font-weight:600;font-size:14px}
@@ -132,6 +133,55 @@ nav.tabbar{display:none}
  main{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
  .voltar{display:none!important}
 }
+.btn.ia{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));color:var(--acc)}
+.iatop{padding:0 16px 10px}.iatop .btn{width:100%}
+.iaout{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5}
+.iaout .sec{margin-top:8px}.iaout .sec:first-child{margin-top:0}
+.iaout .sec b{display:block;font-size:12px;color:var(--mute);font-weight:700;letter-spacing:.02em}
+.iaout .err{color:var(--dn)}
+.iabox{margin-top:12px}
+.iahead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.iahead h3{margin:0}
+.vchip{font:700 13px Inter,sans-serif;padding:4px 10px;border-radius:20px;color:#111}
+.pensando{color:var(--mute)}.pensando::after{content:"";animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px;width:min(440px,calc(100vw - 32px))}
+dialog::backdrop{background:rgb(0 0 0/.6)}
+dialog h3{margin:0 0 8px;font:700 18px "Inter Tight",Inter,sans-serif}
+dialog p,dialog ol{font-size:14px;margin:0 0 10px}dialog ol{padding-left:20px}
+dialog label{display:grid;gap:4px;font-size:13px;color:var(--mute);margin-bottom:10px}
+dialog input,dialog select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:16px;color:var(--ink)}
+dialog .mini{font-size:12px;color:var(--mute)}
+dialog label.chk{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:14px}dialog label.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--acc)}
+dialog form{max-height:80vh;overflow:auto}
+.dlgb{display:flex;justify-content:flex-end;gap:8px}
+.chat{display:grid;gap:8px;margin-top:10px}
+#assist{position:fixed;inset:0;z-index:7;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#assist[hidden]{display:none}
+.ah{display:flex;align-items:center;gap:8px;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.ah>div{flex:1;display:grid}.ah b{font:700 18px "Inter Tight",Inter,sans-serif;color:var(--acc)}
+.ab{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));max-width:820px;width:100%;margin:0 auto}
+.ab .msg.eu{align-self:flex-end}.ab .msg.ia,.ab .msg.err{align-self:flex-start}
+.af{border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));max-width:820px;width:100%;margin:0 auto}
+.af .sugs{flex-wrap:nowrap;overflow-x:auto;margin:0 0 8px;scrollbar-width:none}.af .sugs .chip{white-space:nowrap;flex:none}
+@media(max-width:899px){#assist{bottom:calc(58px + env(safe-area-inset-bottom,0px))}.af{padding-bottom:10px}}
+nav.tabbar{grid-template-columns:repeat(4,1fr)!important}
+.mic{min-width:44px;padding:0;display:grid;place-items:center}
+.mic.on{background:var(--dn);border-color:var(--dn);color:#fff;animation:pul 1s infinite}
+.vozl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:8px}.vozl input{accent-color:var(--acc);width:16px;height:16px;margin:0}
+.pat .fp{color:var(--ink);font-weight:600}
+.msg{padding:9px 12px;border-radius:12px;font-size:14px;max-width:88%;white-space:pre-wrap}
+.msg.eu{justify-self:end;background:var(--acc);color:#111;border-bottom-right-radius:4px}
+.msg.ia{justify-self:start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.err{color:var(--dn);font-size:13px}
+.ask{display:flex;gap:8px;margin-top:10px}
+.ask input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px;color:var(--ink)}
+.sugs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.sugs .chip{background:var(--panel2);border:1px solid var(--line);font-weight:500}
+.bt{margin-top:12px}.mini{font-size:12px;color:var(--mute)}
+.btg{display:flex;align-items:center;gap:14px;margin:10px 0}
+.btn2{font:700 40px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+.bth{display:flex;gap:4px;margin:6px 0 8px;flex-wrap:wrap}.bth i{width:16px;height:16px;border-radius:3px}
+.bth .w{background:var(--up)}.bth .l{background:var(--dn)}.bth .o{background:var(--line)}
 .news a{color:var(--ink);text-decoration:none;display:block;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
 .news small{color:var(--mute)}
 .aviso{font-size:12px;color:var(--mute);margin-top:14px}
@@ -140,14 +190,15 @@ nav.tabbar{display:none}
 <body>
 <header>
   <div class="top">
-    <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="var(--acc)" stroke-width="2"/><circle cx="16" cy="16" r="8" fill="none" stroke="var(--acc)" stroke-width="1.5" opacity=".5"/><path d="M16 16 L27 9" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="20" r="2.2" fill="var(--up)"/><circle cx="10" cy="11" r="1.8" fill="var(--dn)"/></svg><h1>Radar Cripto</h1></div>
+    <div class="logo"><svg viewBox="20 20 68 68" aria-hidden="true"><circle cx="54" cy="54" r="31" fill="none" stroke="#f0b90b" stroke-width="5" stroke-dasharray="150 45" stroke-linecap="round" transform="rotate(-60 54 54)"/><line x1="40" y1="52" x2="40" y2="72" stroke="#ea3943" stroke-width="3"/><rect x="36" y="56" width="8" height="11" rx="1.2" fill="#ea3943"/><line x1="52" y1="44" x2="52" y2="66" stroke="#16c784" stroke-width="3"/><rect x="48" y="48" width="8" height="13" rx="1.2" fill="#16c784"/><line x1="64" y1="34" x2="64" y2="58" stroke="#16c784" stroke-width="3"/><rect x="60" y="38" width="8" height="15" rx="1.2" fill="#16c784"/><path d="M34 70 L46 58 L54 62 L70 42M63 41 L71 41 L71 49" fill="none" stroke="#f0b90b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Swart <span style="color:var(--acc)">AI</span></h1></div>
     <div class="chips" id="tfs" role="group" aria-label="Tempo gráfico"></div>
+    <button class="btn ia" id="cfg" aria-label="Abrir o assistente Swart AI">✦ Assistente</button>
     <button class="btn pri" id="scan">Escanear</button>
   </div>
   <div class="fita" id="fita"><span>BTC<b class="num" data-f="BTCUSDT">—</b><em class="num" data-c="BTCUSDT"></em></span><span>ETH<b class="num" data-f="ETHUSDT">—</b><em class="num" data-c="ETHUSDT"></em></span><span>BNB<b class="num" data-f="BNBUSDT">—</b><em class="num" data-c="BNBUSDT"></em></span><span>SOL<b class="num" data-f="SOLUSDT">—</b><em class="num" data-c="SOLUSDT"></em></span><span>XRP<b class="num" data-f="XRPUSDT">—</b><em class="num" data-c="XRPUSDT"></em></span></div>
   <div class="row2">
     <button class="btn voltar" id="voltar">← Sinais</button>
-    <input id="busca" placeholder="Abrir moeda: BTC, SOL, PEPE…" autocomplete="off" autocapitalize="characters">
+    <input id="busca" placeholder="Buscar moeda: BTC, SOL, PEPE…" autocomplete="off" autocapitalize="characters">
     <button class="btn" id="abrir">Abrir</button>
   </div>
   <div class="prog"><i id="bar"></i></div>
@@ -156,6 +207,7 @@ nav.tabbar{display:none}
 <main>
   <section id="lista">
     <div class="lh"><div class="chips" id="filt"></div><span class="resumo" id="resumo"></span></div>
+    <div class="iatop"><button class="btn ia" id="iatop">✦ IA: melhores oportunidades agora</button><div class="iaout" id="iatopout" hidden></div></div>
     <div id="cards"><div class="vazio">Nenhum sinal ainda.</div></div>
   </section>
   <section id="det"><div class="vazio">Escolha um sinal para ver o gráfico.</div></section>
@@ -163,8 +215,32 @@ nav.tabbar{display:none}
 <nav class="tabbar" id="tabbar">
   <button data-tab="sinais" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Sinais</button>
   <button data-tab="grafico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M17 4v16"/><rect x="4.5" y="8" width="5" height="7" fill="currentColor"/><rect x="14.5" y="6" width="5" height="9"/></svg>Gráfico</button>
+  <button data-tab="ia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/></svg>Assistente</button>
   <button data-tab="figuras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 18l5-10 4 6 3-8 4 7 4-6"/></svg>Figuras</button>
 </nav>
+<section id="assist" hidden aria-label="Assistente Swart AI">
+  <div class="ah"><div><b>✦ Swart AI</b><span class="mini">Assistente de trading · pergunte qualquer coisa</span></div><button class="btn" id="ajustes">Ajustes</button><button class="btn" id="fechaA" aria-label="Fechar">✕</button></div>
+  <div class="ab" id="gchat"></div>
+  <div class="af">
+    <div class="sugs" id="gsugs"></div>
+    <form class="ask" id="gaskf"><button type="button" class="btn mic" id="gmic" aria-label="Perguntar por voz"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="gaskq" placeholder="Pergunte ao Swart AI…" autocomplete="off"><button class="btn pri">Enviar</button></form>
+  </div>
+</section>
+<dialog id="dlg">
+  <form method="dialog" id="cfgform">
+    <h3>✦ Analista de IA</h3>
+    <p>A IA lê o gráfico, os indicadores, as figuras e as notícias e explica se vale entrar. Ela usa a API do Claude, da Anthropic, que é paga por uso (em geral centavos de dólar por análise).</p>
+    <ol><li>Crie uma conta em console.anthropic.com e adicione créditos.</li><li>Em "API Keys", crie uma chave e cole aqui.</li></ol>
+    <label>Chave da API<input id="iakey" type="password" autocomplete="off" placeholder="sk-ant-..."></label>
+    <label>Modelo<select id="iamodel"><option value="claude-haiku-5-5">Haiku: rápido e barato</option><option value="claude-sonnet-5-5">Sonnet: análise mais profunda</option></select></label>
+    <p class="mini">A chave fica salva só neste aparelho e vai direto para a Anthropic.</p>
+    <h3 style="margin-top:14px">🔔 Alertas no celular</h3>
+    <label>Avisar quando a força for de pelo menos<select id="alertamin"><option value="50">50%</option><option value="60">60%</option><option value="70">70% (recomendado)</option><option value="80">80%</option><option value="90">90%</option></select></label>
+    <label class="chk"><input type="checkbox" id="iaalerta"> A IA confere cada sinal antes de avisar e descarta os que ela mandaria evitar</label>
+    <button type="button" class="btn" id="testealerta" style="margin-bottom:12px">Testar notificação</button>
+    <div class="dlgb"><button class="btn" value="cancel" formnovalidate>Fechar</button><button class="btn pri" id="iasave" value="ok">Salvar</button></div>
+  </form>
+</dialog>
 <script>/*!
  * @license
  * TradingView Lightweight Charts™ v4.1.3
@@ -179,7 +255,7 @@ const HOSTS=["https://data-api.binance.vision","https://api.binance.com"];
 const WSS=["wss://data-stream.binance.vision","wss://stream.binance.com:9443"];
 const STABLE=new Set(["USDC","FDUSD","TUSD","BUSD","DAI","USDP","EUR","AEUR","USDE","PYUSD","XUSD","USD1","EURI","BFUSD","RLUSD"]);
 const TFS=["15m","1h","4h","1d"];
-const MIN_PTS=4,MAX_PARES=100,CONC=6,AUTO_MIN=5;
+const MIN_PTS=4,MAX_PARES=200,CONC=8,AUTO_MIN=5;let todos=[];
 let tf=load("tf","1h"),filtro="todos",sinais=[],atual=null,charts=[],live=null,precos={},ind_on=JSON.parse(load("ind",'{"ema":true,"bb":false,"vol":true}'));
 function load(k,d){try{return localStorage.getItem("rc_"+k)||d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem("rc_"+k,v)}catch(e){}}
@@ -192,7 +268,7 @@ async function pares(){
   return t.filter(x=>x.symbol.endsWith("USDT")).map(x=>({s:x.symbol,b:x.symbol.slice(0,-4),v:+x.quoteVolume,chg:+x.priceChangePercent,px:+x.lastPrice}))
    .filter(x=>!STABLE.has(x.b)&&!/(UP|DOWN|BULL|BEAR)$/.test(x.b)&&x.v>1e6).sort((a,b)=>b.v-a.v);
 }
-async function candles(sym){const k=await api(`/api/v3/klines?symbol=${sym}&interval=${tf}&limit=300`);return k.map(c=>({t:c[0],o:+c[1],h:+c[2],l:+c[3],c:+c[4],v:+c[5]}))}
+async function candles(sym,lim=300){const k=await api(`/api/v3/klines?symbol=${sym}&interval=${tf}&limit=${lim}`);return k.map(c=>({t:c[0],o:+c[1],h:+c[2],l:+c[3],c:+c[4],v:+c[5]}))}
 
 /* ---------- indicadores ---------- */
 function ema(a,p){const k=2/(p+1),o=[];a.forEach((x,i)=>o.push(i?x*k+o[i-1]*(1-k):x));return o}
@@ -316,16 +392,17 @@ const hora=t=>new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",
 /* ---------- scanner ---------- */
 let rodando=false,proxScan=0;
 async function escanear(){
-  if(rodando)return;rodando=true;$("scan").disabled=true;sinais=[];render();
+  if(rodando)return;rodando=true;$("scan").disabled=true;sinais=[];todos=[];render();
   try{
     $("st").textContent="Buscando moedas na Binance…";
     const L=(await pares()).slice(0,MAX_PARES),fila=[...L];let feitos=0;
     L.forEach(x=>precos[x.s]={px:x.px,chg:x.chg});
     async function worker(){while(fila.length){const x=fila.shift();
-      try{const d=await candles(x.s);if(d.length>=220){const A=analisar(d);if(Math.abs(A.p)>=MIN_PTS)sinais.push({...x,A,d})}}catch(e){}
+      try{const d=await candles(x.s);if(d.length>=220){const A=analisar(d),it={...x,A,d};todos.push(it);if(Math.abs(A.p)>=MIN_PTS)sinais.push(it)}}catch(e){}
+      if(feitos%25===0)render();
       feitos++;$("bar").style.width=(feitos/L.length*100)+"%";$("st").textContent=`Analisando ${feitos}/${L.length} no ${tf}… ${sinais.length} sinais`}}
     await Promise.all(Array.from({length:CONC},worker));
-    sinais.sort((a,b)=>Math.abs(b.A.p)-Math.abs(a.A.p));
+    sinais.sort((a,b)=>Math.abs(b.A.p)-Math.abs(a.A.p));todos.sort((a,b)=>Math.abs(b.A.p)-Math.abs(a.A.p)||b.v-a.v);
     $("st").textContent=`${L.length} moedas · ${tf} · ${new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`;
   }catch(e){$("st").textContent="Sem conexão com a Binance. Verifique a internet.";}
   rodando=false;$("scan").disabled=false;render();
@@ -333,33 +410,200 @@ async function escanear(){
   if(!atual&&sinais.length&&innerWidth>=900)abrir(sinais[0].s);
   if($("auto").checked)proxScan=Date.now()+AUTO_MIN*60e3;
 }
+/* ---------- analista de IA (API do Claude) ---------- */
+const cacheIA={};
+const SYS="Você é um analista técnico de criptomoedas experiente, conversando com um trader brasileiro iniciante que opera na Binance. Responda em português do Brasil, simples e direto, sem markdown (nada de #, *, listas com traço ou tabelas). Use exatamente estas seções, cada uma começando numa linha própria com o título em maiúsculas seguido de dois-pontos: VEREDITO, POR QUÊ, NOTÍCIAS, RISCOS, O QUE CONFIRMA, O QUE INVALIDA, PLANO. No VEREDITO escreva só ENTRAR, AGUARDAR CONFIRMAÇÃO ou EVITAR, mais a confiança de 0 a 100%. Baseie-se só nos dados recebidos; se forem fracos ou contraditórios, diga isso. Lembre que venda (short) só é possível em Futuros ou Margem. Nunca prometa lucro. Termine com uma frase curta lembrando que é análise educacional, não recomendação de investimento.";
+async function perguntarIA(system,user,max=1000){
+  const key=load("iakey","");
+  if(!key){abrirCfg();throw new Error("Configure a chave da IA no botão ✦ IA.")}
+  let r;try{r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+    body:JSON.stringify({model:load("iamodel","claude-haiku-5-5"),max_tokens:max,system,messages:Array.isArray(user)?user:[{role:"user",content:user}]})})}catch(e){throw new Error("Sem conexão com a IA.")}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(r.status===401?"Chave da IA inválida. Confira no botão ✦ IA.":r.status===429?"Limite da IA atingido. Tente de novo em instantes.":r.status===400&&/credit/i.test(j.error?.message||"")?"Sua conta da Anthropic está sem créditos.":(j.error?.message||"Erro da IA ("+r.status+")"));
+  return(j.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("\n").trim();
+}
+function mostrarIA(el,txt,cache){
+  el.hidden=false;el.textContent="";let atualSec=null;
+  txt.split(/\n+/).forEach(l=>{const m=l.match(/^\s*([A-ZÁÉÍÓÚÂÊÔÃÕÇ ]{3,30})\s*:\s*(.*)$/);
+    if(m){atualSec=document.createElement("div");atualSec.className="sec";const b=document.createElement("b");b.textContent=m[1];atualSec.append(b,document.createTextNode(m[2]));el.append(atualSec);
+      if(/VEREDITO/.test(m[1])&&$("vchip")){const v=m[2].toUpperCase(),c=$("vchip");c.className="vchip";c.textContent=m[2].slice(0,40);c.style.background=/EVITAR/.test(v)?"var(--dn)":/ENTRAR/.test(v)?"var(--up)":"var(--acc)"}}
+    else if(l.trim()){const p=document.createElement("div");p.textContent=l.trim();(atualSec||el).append(atualSec?document.createTextNode(" "+l.trim()):p)}});
+  if(cache){const s=document.createElement("div");s.className="sec";s.style.color="var(--mute)";s.style.fontSize="12px";s.textContent="Análise feita neste candle. Toque de novo para atualizar.";el.append(s)}
+}
+function contexto(x=atual){
+  const{d,A,b}=x,I=A.I,k=I.e9.length-1,u=d.length-1,r=x=>+(+x).toPrecision(6);
+  return JSON.stringify({par:b+"/USDT",tempo_grafico:tf,preco_atual:r(d[u].c),variacao_24h_pct:+(precos[x.s]?.chg??0).toFixed(2),
+    indicadores_ultimo_candle_fechado:{ema9:r(I.e9[k]),ema21:r(I.e21[k]),ema50:r(I.e50[k]),ema200:r(I.e200[k]),rsi14:+I.rsi[k].toFixed(1),macd_hist:r(I.hist[k]),atr14:r(I.atr[k]),bollinger_sup:r(I.bbs[k]),bollinger_inf:r(I.bbi[k]),volume_vs_media20:+(d[k].v/I.vm[k]).toFixed(2)},
+    backtest_neste_grafico:x.bt?{sinais:x.bt.n,acertos_alvo1:x.bt.w,stops:x.bt.l,taxa_acerto_pct:x.bt.taxa}:"não calculado",figuras_detectadas:A.P.map(p=>p.nome),gatilhos_com_peso:A.M.map(([v,t])=>`${v>0?"+":""}${v} ${t}`),pontuacao_total:A.p,
+    plano_automatico:{lado:A.compra?"compra":"venda",entrada:r(A.plano.entrada),stop:r(A.plano.stop),alvo1:r(A.plano.a1),alvo2:r(A.plano.a2)},
+    suporte_50_candles:r(Math.min(...d.slice(-51,-1).map(x=>x.l))),resistencia_50_candles:r(Math.max(...d.slice(-51,-1).map(x=>x.h))),
+    ultimos_40_candles_abertura_maxima_minima_fechamento_volume:d.slice(-41,-1).map(x=>[r(x.o),r(x.h),r(x.l),r(x.c),Math.round(x.v)]),
+    noticias_recentes:x.news||["(nenhuma notícia encontrada)"]});
+}
+async function analisarIA(){
+  const el=$("iaout"),bt=$("iabtn"),key=atual.s+tf+atual.A.quando;
+  bt.disabled=true;el.hidden=false;el.innerHTML='<span class="pensando">A IA está lendo o gráfico e as notícias</span>';
+  try{const t=await perguntarIA(SYS,"Analise esta oportunidade e diga se vale entrar agora:\n"+contexto());cacheIA[key]=t;if(atual&&$("iaout")===el)mostrarIA(el,t)}
+  catch(e){el.innerHTML="";const s=document.createElement("div");s.className="err";s.textContent=e.message;el.append(s)}
+  bt.disabled=false;
+}
+async function iaTop(){
+  const el=$("iatopout"),bt=$("iatop");
+  if(!sinais.length){el.hidden=false;el.textContent="Escaneie o mercado primeiro.";return}
+  bt.disabled=true;el.hidden=false;el.innerHTML='<span class="pensando">A IA está comparando os sinais</span>';
+  const lista=sinais.slice(0,12).map(s=>({par:s.b,lado:s.A.p>0?"compra":"venda",pontuacao:s.A.p,figuras:s.A.P.map(p=>p.nome),gatilhos:s.A.M.map(m=>m[1]),rsi:+s.A.I.rsi.at(-1).toFixed(0),var24h:+(precos[s.s]?.chg??s.chg).toFixed(2),volume24h_usdt:Math.round(s.v)}));
+  try{const t=await perguntarIA("Você é um analista técnico de cripto falando com um trader brasileiro iniciante. Português do Brasil, sem markdown. Escolha as 3 melhores oportunidades da lista para o tempo gráfico informado, priorizando confluência de sinais, liquidez e risco controlado, e preferindo compras (o usuário opera à vista). Formato: uma seção por escolha, começando com o título em maiúsculas seguido de dois-pontos, por exemplo 'PRIMEIRA: BTC' na mesma linha, depois 1 ou 2 frases do motivo e o principal risco. Depois, uma seção EVITAR com as que parecem armadilha e por quê. Termine lembrando que não é recomendação de investimento.",
+    `Tempo gráfico: ${tf}\nSinais:\n${JSON.stringify(lista)}`,700);mostrarIA(el,t)}
+  catch(e){el.innerHTML="";const s=document.createElement("div");s.className="err";s.textContent=e.message;el.append(s)}
+  bt.disabled=false;
+}
+function abrirCfg(){$("alertamin").value=load("alertamin","70");$("iaalerta").checked=load("iaalerta","1")==="1";$("iakey").value=load("iakey","");$("iamodel").value=load("iamodel","claude-haiku-5-5");try{$("dlg").showModal()}catch(e){$("dlg").setAttribute("open","")}}
+
+/* ---------- backtest: quantas vezes a estratégia acertou neste gráfico ---------- */
+async function backtest(d){
+  const tr=[];let ult=-99;
+  for(let i=220;i<d.length-3;i++){
+    if(i%25===0)await new Promise(r=>setTimeout(r,0));
+    if(i-ult<6)continue;
+    const A=analisar(d.slice(Math.max(0,i-298),i+2));if(Math.abs(A.p)<MIN_PTS)continue;
+    ult=i;const{stop,a1,entrada}=A.plano,c=A.compra;let res=0,fim=i;
+    for(let j=i+1;j<Math.min(d.length-1,i+49);j++){const k=d[j];fim=j;
+      if(c?k.l<=stop:k.h>=stop){res=-1;break}
+      if(c?k.h>=a1:k.l<=a1){res=1;break}}
+    tr.push({i,fim,c,res,entrada});
+  }
+  const w=tr.filter(t=>t.res>0).length,l=tr.filter(t=>t.res<0).length,n=w+l;
+  return{tr,w,l,n,d,ab:tr.length-n,taxa:n?Math.round(w/n*100):null,saldoR:+(w*1.5-l).toFixed(1)};
+}
+async function rodarBacktest(x){
+  if(!x)return;if(x.bt){mostrarBT(x);return}if(x.btRun)return;x.btRun=true;
+  let d;try{d=await candles(x.s,1000)}catch(e){d=x.d}
+  x.bt=await backtest(d);x.btRun=false;if(atual===x)mostrarBT(x);
+}
+function mostrarBT(x){
+  const el=$("btout");if(!el||!x||!x.bt)return;const b=x.bt,up=cor("--up"),dn=cor("--dn"),d=b.d;
+  el.className="";
+  if(!b.n){el.innerHTML=`<div class="mini">A estratégia não gerou sinais concluídos nos últimos ${d.length-220} candles deste gráfico. Sem histórico suficiente pra medir.</div>`;return}
+  const cl=b.taxa>=55?"up":b.taxa<45?"dn":"";
+  el.innerHTML=`<div class="btg"><div class="btn2 ${cl}">${b.taxa}%</div><div><b>de acerto</b> em ${b.n} sinais nos últimos ${d.length} candles de ${tf}<div class="mini">${b.w} bateram o alvo 1 · ${b.l} pararam no stop${b.ab?` · ${b.ab} em aberto`:""}</div><div class="mini">Saldo: <span class="${b.saldoR>=0?"up":"dn"}">${b.saldoR>=0?"+":""}${String(b.saldoR).replace(".",",")}R</span> (R = valor arriscado por operação)</div></div></div>
+  <div class="bth">${b.tr.slice(-14).map(t=>`<i class="${t.res>0?"w":t.res<0?"l":"o"}" title="${hora(d[t.i].t)}"></i>`).join("")}</div>
+  <div class="mini">Cada quadrado é um sinal antigo deste gráfico (verde: bateu o alvo 1, vermelho: stop, cinza: em aberto). Resultado passado não garante resultado futuro.</div>`;
+  if(atual===x&&S.c){const t0=x.d[0].t,m=[...S.base,...b.tr.filter(t=>t.res&&d[t.fim].t>=t0).map(t=>({time:tt(d[t.fim].t),position:t.c?"aboveBar":"belowBar",color:t.res>0?up:dn,shape:"square",text:t.res>0?"✓":"✗"}))];
+    const vis=new Set();try{S.c.setMarkers(m.sort((a,b)=>a.time-b.time).filter(k=>{const key=k.time+k.text;if(vis.has(key))return false;vis.add(key);return true}))}catch(e){}}
+}
+
+/* ---------- chat com o analista ---------- */
+const SYS_CHAT="Você é o analista de cripto do app Swart AI, conversando com um trader brasileiro iniciante que opera na Binance à vista. Responda em português do Brasil, de forma curta (no máximo 6 frases), clara e prática, sem markdown. Use apenas os dados do contexto e da conversa; se não souber, diga. Explique termos técnicos de forma simples. Nunca prometa lucro; quando falar de entrada, lembre do stop e do tamanho de posição.";
+function renderChat(){
+  const el=$("chat");if(!el||!atual)return;el.textContent="";
+  (atual.chat||[]).forEach(m=>{const dv=document.createElement("div");dv.className="msg "+(m.role==="user"?"eu":"ia");dv.textContent=m.content.startsWith("CONTEXTO:")?m.content.split("\nPERGUNTA: ")[1]:m.content;el.append(dv)});
+  if(atual.pensando){const dv=document.createElement("div");dv.className="msg ia pensando";dv.textContent="Pensando";el.append(dv)}
+}
+async function conversar(q){
+  q=(q||"").trim();if(!q||!atual||atual.pensando)return;$("askq").value="";
+  const x=atual;x.chat=x.chat||[];
+  x.chat.push({role:"user",content:x.chat.length?q:"CONTEXTO: "+contexto(x)+"\nPERGUNTA: "+q});
+  x.pensando=true;renderChat();
+  try{const t=await perguntarIA(SYS_CHAT,x.chat.length>11?[x.chat[0],...x.chat.slice(-10)]:x.chat,600);x.chat.push({role:"assistant",content:t})}
+  catch(e){x.chat.pop();x.chat.length||delete x.chat;if(atual===x){x.pensando=false;renderChat();const dv=document.createElement("div");dv.className="msg err";dv.textContent=e.message;$("chat").append(dv)}x.pensando=false;return}
+  x.pensando=false;if(atual===x)renderChat();
+  if(falarResp){falarResp=false;falar(x.chat.at(-1).content)}
+}
+/* ---------- assistente geral ---------- */
+const geral={chat:[],pensando:false};
+const SYS_GERAL="Você é o Swart AI, o assistente de trading de cripto do app Swart AI, conversando com um trader brasileiro iniciante que opera na Binance. Fale em português do Brasil, de forma leve, direta e curta (no máximo 8 frases), sem markdown. Pode conversar sobre qualquer assunto de cripto e investimentos: conceitos, análise técnica, gestão de risco, psicologia do trader, estratégias e o mercado, usando também os dados do app abaixo. Ao usar os dados, cite a moeda e a força do sinal. Nunca prometa lucro; ao falar de entrar numa operação, lembre de stop e do tamanho da posição. Se perguntarem algo atual que não está nos dados, diga que não tem essa informação. Se o assunto não tiver nada a ver com investimentos, responda com simpatia e brevidade.";
+function snapshot(){return JSON.stringify({agora:new Date().toLocaleString("pt-BR"),tempo_grafico:tf,moedas_escaneadas:todos.length,
+  principais_sinais:sinais.slice(0,10).map(s=>({par:s.b,lado:s.A.p>0?"compra":"venda",forca_pct:conf(s.A.p),figura:s.A.P[0]?.nome||null,rsi:+s.A.I.rsi.at(-1).toFixed(0),var24h_pct:+(precos[s.s]?.chg??s.chg).toFixed(2),historico_acerto_pct:s.bt?.taxa??null})),
+  btc:precos.BTCUSDT?{preco:precos.BTCUSDT.px,var24h_pct:+precos.BTCUSDT.chg.toFixed(2)}:null,eth:precos.ETHUSDT?{preco:precos.ETHUSDT.px,var24h_pct:+precos.ETHUSDT.chg.toFixed(2)}:null,moeda_aberta_no_app:atual?.b||null})}
+const GSUGS=["Quais as melhores oportunidades agora?","Como está o mercado hoje?","Me explica gestão de risco","O que é RSI?","Como não perder dinheiro no começo?"];
+function renderGeral(){
+  const el=$("gchat");el.textContent="";
+  if(!geral.chat.length){const w=document.createElement("div");w.className="msg ia";w.textContent="E aí! Sou o Swart AI. Posso te ajudar a entender o mercado, explicar conceitos, comparar os sinais do app ou montar um plano de operação. Pergunta escrevendo ou tocando no microfone.";el.append(w)}
+  geral.chat.forEach(m=>{const dv=document.createElement("div");dv.className="msg "+(m.role==="user"?"eu":"ia");dv.textContent=m.content;el.append(dv)});
+  if(geral.pensando){const dv=document.createElement("div");dv.className="msg ia pensando";dv.textContent="Pensando";el.append(dv)}
+  el.scrollTop=el.scrollHeight;
+}
+async function conversarGeral(q){
+  q=(q||"").trim();if(!q||geral.pensando)return;$("gaskq").value="";
+  geral.chat.push({role:"user",content:q});geral.pensando=true;renderGeral();
+  try{const t=await perguntarIA(SYS_GERAL+"\nDADOS ATUAIS DO APP: "+snapshot(),geral.chat.slice(-11),700);geral.chat.push({role:"assistant",content:t});geral.pensando=false;renderGeral();
+    if(falarResp){falarResp=false;falar(t)}}
+  catch(e){geral.chat.pop();geral.pensando=false;renderGeral();msgErro(e.message,"gchat")}
+}
+function abrirAssist(){document.body.classList.add("assist");$("assist").hidden=false;renderGeral();aba("ia");if(innerWidth>=900)setTimeout(()=>$("gaskq").focus({preventScroll:true}),50)}
+function fecharAssist(){document.body.classList.remove("assist");$("assist").hidden=true;calar();aba(document.body.classList.contains("vendo")?"grafico":"sinais")}
+
+/* ---------- voz: perguntar falando e ouvir a resposta ---------- */
+let falarResp=false;
+const SR=()=>window.Capacitor?.Plugins?.SpeechRecognition,TTS=()=>window.Capacitor?.Plugins?.TextToSpeech;
+function msgErro(t,alvo){const el=$(alvo||(document.body.classList.contains("assist")?"gchat":"chat"));if(!el)return;const dv=document.createElement("div");dv.className="msg err";dv.textContent=t;el.append(dv)}
+async function ouvir(id="micb",enviar=conversar,alvo="chat"){
+  const b=$(id);if(b.classList.contains("on"))return;calar();
+  const sr=SR();
+  if(sr){try{
+      const av=await sr.available();if(!av.available)throw new Error("Este celular não tem reconhecimento de voz.");
+      try{await sr.requestPermissions()}catch(e){}
+      b.classList.add("on");
+      const r=await sr.start({language:"pt-BR",maxResults:1,prompt:"Fale sua pergunta sobre a moeda",partialResults:false,popup:true});
+      b.classList.remove("on");const t=r?.matches?.[0];if(t){falarResp=true;enviar(t)}
+    }catch(e){b.classList.remove("on");msgErro(/denied|permission/i.test(e.message||"")?"Permita o microfone para o Swart AI nas configurações do Android.":(e.message||"Não consegui ouvir. Tente de novo."))}
+    return}
+  const W=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!W){msgErro("A voz funciona no app instalado ou no Chrome.");return}
+  const rec=new W();rec.lang="pt-BR";rec.interimResults=false;rec.maxAlternatives=1;
+  rec.onresult=e=>{falarResp=true;enviar(e.results[0][0].transcript)};rec.onend=()=>b.classList.remove("on");rec.onerror=e=>{b.classList.remove("on");if(e.error!=="no-speech")msgErro("Não consegui ouvir ("+e.error+").")};
+  b.classList.add("on");try{rec.start()}catch(e){b.classList.remove("on")}
+}
+async function falar(t){
+  if(load("voz","1")!=="1"||!t)return;
+  const tts=TTS();
+  if(tts){try{await tts.speak({text:t,lang:"pt-BR",rate:1.05,pitch:1,volume:1,category:"ambient"});return}catch(e){}}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=1.05;speechSynthesis.speak(u)}catch(e){}
+}
+function calar(){try{TTS()?.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+
 /* ---------- notificações (app Android) ---------- */
 const LN=()=>window.Capacitor?.Plugins?.LocalNotifications;
 let avisados={};try{avisados=JSON.parse(load("avisados","{}"))}catch(e){}
 async function ligarAlertas(){const ln=LN();if(!ln)return false;try{const r=await ln.requestPermissions();return r.display==="granted"}catch(e){return false}}
-async function avisar(){
-  const ln=LN();if(!ln||load("alertas","1")!=="1")return;
-  const agora=Date.now(),novos=sinais.filter(s=>conf(s.A.p)>=60&&(!avisados[s.s+tf]||agora-avisados[s.s+tf]>4*3600e3)).slice(0,5);
-  if(!novos.length)return;
-  try{await ln.schedule({notifications:novos.map((s,i)=>{avisados[s.s+tf]=agora;const up=s.A.p>0,pl=s.A.plano;
-    return{id:Math.floor(agora/1000)%100000*10+i,title:`${up?"🟢 COMPRA":"🔴 VENDA"} ${s.b}/USDT · ${tf}`,
-      body:`${s.A.P[0]?.nome||s.A.M[0]?.[1]||"Sinal técnico"} · Entrada ${fmt(pl.entrada)} · Stop ${fmt(pl.stop)} · Alvo ${fmt(pl.a1)}`,extra:{s:s.s}}})});
-    save("avisados",JSON.stringify(avisados))}catch(e){}
+async function newsDe(b){try{const r=await fetch(`https://min-api.cryptocompare.com/data/v2/news/?lang=EN&categories=${encodeURIComponent(b)}`),j=await r.json();return(j.Data||[]).slice(0,5).map(n=>`${n.title} (${hora(n.published_on*1000)})`)}catch(e){return[]}}
+const SYS_ALERTA="Você é um analista técnico de cripto. Avalie o sinal recebido e responda em português do Brasil, numa ÚNICA linha, sem markdown, no formato exato: VEREDITO | confiança NN% | motivo em até 12 palavras. VEREDITO é ENTRAR, AGUARDAR ou EVITAR. Seja exigente: só ENTRAR com confluência clara e risco controlado.";
+async function avisar(forcar){
+  const ln=LN();if(!ln||(!forcar&&load("alertas","1")!=="1"))return;
+  const min=+load("alertamin","70"),agora=Date.now();
+  const novos=sinais.filter(s=>conf(s.A.p)>=min&&(!avisados[s.s+tf]||agora-avisados[s.s+tf]>4*3600e3)).slice(0,3);
+  const lista=[];
+  for(const s of novos){
+    avisados[s.s+tf]=agora;const up=s.A.p>0,pl=s.A.plano;let ia="",hist="";
+    try{if(!s.bt){s.bt=await backtest(await candles(s.s,1000))}if(s.bt.n>=8&&s.bt.taxa<40)continue;if(s.bt.n)hist=` · histórico ${s.bt.taxa}% em ${s.bt.n}`}catch(e){}
+    if(load("iaalerta","1")==="1"&&load("iakey","")){
+      try{s.news=s.news||await newsDe(s.b);ia=(await perguntarIA(SYS_ALERTA,"Sinal:\n"+contexto(s),120)).split("\n")[0].trim();
+        cacheIA[s.s+tf+s.A.quando+"_alerta"]=ia;if(/^EVITAR/i.test(ia))continue}catch(e){ia=""}
+    }
+    lista.push({id:Math.floor(agora/1000)%100000*10+lista.length,title:`${up?"🟢 COMPRA":"🔴 VENDA"} ${s.b}/USDT · ${tf} · força ${conf(s.A.p)}%${hist}`,
+      body:`${ia?"IA: "+ia+"\n":""}${s.A.P[0]?.nome||s.A.M[0]?.[1]||"Sinal técnico"}\nEntrada ${fmt(pl.entrada)} · Stop ${fmt(pl.stop)} · Alvo ${fmt(pl.a1)}`,
+      largeBody:`${ia?"IA: "+ia+"\n":""}${s.A.P.map(p=>p.nome).join(", ")||s.A.M.map(m=>m[1]).slice(0,3).join(", ")}\nEntrada ${fmt(pl.entrada)} · Stop ${fmt(pl.stop)} · Alvo 1 ${fmt(pl.a1)} · Alvo 2 ${fmt(pl.a2)}`,extra:{s:s.s}});
+  }
+  save("avisados",JSON.stringify(avisados));
+  if(lista.length)try{await ln.schedule({notifications:lista})}catch(e){}
 }
+async function testarAlerta(){const ln=LN();if(!ln){alert("Notificações só funcionam no app instalado.");return}
+  await ligarAlertas();try{await ln.schedule({notifications:[{id:1,title:"🟢 Swart AI",body:"Notificações funcionando! Você vai ser avisado dos sinais fortes."}]})}catch(e){}}
 function spark(d,up){const c=d.slice(-48).map(x=>x.c),lo=Math.min(...c),hi=Math.max(...c),col=c.at(-1)>=c[0]?"var(--up)":"var(--dn)";
   return`<svg class="spark" viewBox="0 0 64 24" aria-hidden="true"><polyline points="${c.map((v,i)=>`${(i/(c.length-1)*64).toFixed(1)},${(22-(v-lo)/((hi-lo)||1)*20).toFixed(1)}`).join(" ")}" fill="none" stroke="${col}" stroke-width="1.5"/></svg>`}
 function render(){
-  const F=sinais.filter(s=>filtro==="todos"||(filtro==="compra"?s.A.p>0:s.A.p<0));
+  const q0=($("busca").value||"").trim().toUpperCase().replace(/USDT$/,"");
+  const F=q0?todos.filter(s=>s.b.includes(q0)).sort((x,y)=>(x.b.startsWith(q0)?0:1)-(y.b.startsWith(q0)?0:1)):filtro==="todos"?sinais:todos.filter(s=>filtro==="todas"||(filtro==="compra"?s.A.p>0:s.A.p<0));
   const nc=sinais.filter(s=>s.A.p>0).length;
   $("resumo").innerHTML=sinais.length?`<span class="up">${nc} compra</span> · <span class="dn">${sinais.length-nc} venda</span>`:"";
-  $("cards").innerHTML=F.length?F.map(s=>{const up=s.A.p>0,pp=s.A.P.map(x=>x.nome),q=precos[s.s]||{px:s.px,chg:s.chg};
+  $("cards").innerHTML=F.length?F.map(s=>{const up=s.A.p>0,forte=Math.abs(s.A.p)>=MIN_PTS,pp=s.A.P.map(x=>x.nome),q=precos[s.s]||{px:s.px,chg:s.chg};
     return`<button class="card${atual&&atual.s===s.s?" sel":""}" data-s="${esc(s.s)}">
-      <span class="tag ${up?"bu":"bd"}">${up?"COMPRA":"VENDA"}</span>
+      <span class="tag ${forte?(up?"bu":"bd"):"bn"}">${forte?(up?"COMPRA":"VENDA"):"NEUTRO"}</span>
       <span class="sym">${esc(s.b)}<small>/USDT</small></span>
       <span class="cp num"><span data-p="${esc(s.s)}">${fmt(q.px)}</span><small class="${q.chg>=0?"up":"dn"}" data-c="${esc(s.s)}">${q.chg>=0?"+":""}${q.chg.toFixed(2)}%</small></span>
-      <span class="pat">${esc(pp[0]||s.A.M.find(m=>Math.abs(m[0])>=2)?.[1]||s.A.M[0]?.[1]||"")}${pp.length>1?" +"+(pp.length-1):""}</span>
+      <span class="pat"><b class="num fp">${conf(s.A.p)}%</b> ${esc(pp[0]||s.A.M.find(m=>Math.abs(m[0])>=2)?.[1]||s.A.M[0]?.[1]||"")}${pp.length>1?" +"+(pp.length-1):""}</span>
       <span class="forca" title="Força ${conf(s.A.p)}%"><i style="width:${conf(s.A.p)}%"></i></span>${spark(s.d,up)}</button>`}).join("")
-    :`<div class="vazio">${rodando?"Procurando oportunidades…":sinais.length?"Nenhum sinal neste filtro.":"Nenhum sinal ainda. Toque em Escanear."}</div>`;
+    :`<div class="vazio">${rodando?"Procurando oportunidades…":todos.length?(q0?"Nenhuma moeda com esse nome na lista. Toque em Abrir para buscar na Binance.":"Nenhum sinal neste filtro."):"Nenhum sinal ainda. Toque em Escanear."}</div>`;
 }
 
 /* ---------- fita de preços ao vivo ---------- */
@@ -384,11 +628,11 @@ async function abrir(sym){
   document.body.classList.add("vendo");
   if(live){live.fechar();live=null}
   $("det").innerHTML=`<div class="vazio">Carregando ${esc(sym)}…</div>`;
-  const s=sinais.find(x=>x.s===sym);
+  const s=todos.find(x=>x.s===sym);
   try{
     const d=s?.d?[...s.d]:await candles(sym);
     if(d.length<220)throw 0;
-    atual={s:sym,b:sym.slice(0,-4),d,A:s?.A||analisar(d)};
+    atual={s:sym,b:sym.slice(0,-4),d,A:s?.A||analisar(d),bt:s?.bt};
     desenhar();render();noticias(atual.b);
     if(innerWidth<900)scrollTo(0,0);
     ligarVivo();
@@ -410,6 +654,14 @@ function desenhar(manter){
   <div class="chart" id="ch"><div class="ohlc num" id="ohlc"></div></div>
   <div class="rsi" id="rs"><div class="ohlc">RSI 14 <b id="rsv">${I.rsi[k-1].toFixed(1)}</b></div></div>
   <div class="leg"><span><i style="background:${acc}"></i>Entrada</span><span><i style="background:${dn}"></i>Stop</span><span><i style="background:${up}"></i>Alvos</span><span><i style="background:${blue}"></i>Padrão</span>${ind_on.ema?`<span><i style="background:#9b7bff"></i>EMA 21</span><span><i style="background:#ff8a3d"></i>EMA 50</span><span><i style="background:${mute}"></i>EMA 200</span>`:""}</div>
+  <div class="box iabox"><div class="iahead"><h3>✦ Analista de IA</h3><span id="vchip"></span></div>
+    <button class="btn ia" id="iabtn" style="margin-top:10px;width:100%">Analisar ${esc(b)} com IA (gráfico + notícias)</button>
+    <div class="iaout" id="iaout" hidden></div>
+    <div class="chat" id="chat"></div>
+    <form class="ask" id="askf"><button type="button" class="btn mic" id="micb" aria-label="Perguntar por voz"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="askq" placeholder="Pergunte ao analista sobre ${esc(b)}…" autocomplete="off"><button class="btn pri" id="askb">Enviar</button></form>
+    <label class="vozl"><input type="checkbox" id="vozc" ${load("voz","1")==="1"?"checked":""}> Ler as respostas em voz alta</label>
+    <div class="sugs">${["Onde colocar o stop?","Vale esperar um reteste?","Qual o risco agora?","Explica essa figura"].map(q=>`<button type="button" class="chip" data-q="${q}">${q}</button>`).join("")}</div></div>
+  <div class="box bt" id="btbox"><div class="iahead"><h3>Assertividade histórica</h3><span class="mini">backtest neste gráfico</span></div><div id="btout" class="pensando">Testando a estratégia no histórico</div></div>
   <section class="figs"><h3>Figuras gráficas ${P.length?`<span class="cnt">${P.length}</span>`:""}</h3>
   ${P.length?P.map((pt,j)=>`<article class="fcmp">
     <div class="fhead"><span class="tag ${pt.dir>0?"bu":"bd"}">${pt.dir>0?"ALTA":"BAIXA"}</span><b>${esc(pt.nome)}</b></div>
@@ -460,7 +712,7 @@ function desenhar(manter){
     pt.marks.forEach(([i,txt,dir])=>marks.push({time:tt(d[i].t),position:dir>0?"belowBar":"aboveBar",color:blue,shape:dir>0?"arrowUp":"arrowDown",text:txt}))});
   A.div.forEach(([x,y,dir])=>{ln([{time:tt(d[x].t),value:dir>0?d[x].l:d[x].h},{time:tt(d[y].t),value:dir>0?d[y].l:d[y].h}],acc,2);marks.push({time:tt(d[y].t),position:dir>0?"belowBar":"aboveBar",color:acc,shape:"circle",text:"Div"})});
   if(forte)marks.push({time:tt(d[k-1].t),position:compra?"belowBar":"aboveBar",color:compra?up:dn,shape:compra?"arrowUp":"arrowDown",text:compra?"COMPRA":"VENDA"});
-  const vis=new Set();S.c.setMarkers(marks.sort((a,b)=>a.time-b.time).filter(m=>{const key=m.time+m.text;if(vis.has(key))return false;vis.add(key);return true}));
+  const vis=new Set();S.base=marks;S.c.setMarkers(marks.sort((a,b)=>a.time-b.time).filter(m=>{const key=m.time+m.text;if(vis.has(key))return false;vis.add(key);return true}));
   ch.timeScale().setVisibleLogicalRange(faixa||{from:u-110,to:u+8});
   const rc=LightweightCharts.createChart($("rs"),{...base,timeScale:{...base.timeScale,visible:false},rightPriceScale:{borderColor:line,scaleMargins:{top:.15,bottom:.05}}});charts.push(rc);
   S.r=rc.addLineSeries({color:"#9b7bff",lineWidth:2,priceLineVisible:false,lastValueVisible:true});
@@ -472,6 +724,13 @@ function desenhar(manter){
   ohlc(d[u]);S.ohlc=ohlc;
   ch.subscribeCrosshairMove(e=>{const x=e.time?d.find(c=>tt(c.t)===e.time):null;ohlc(x||d[d.length-1])});
   document.querySelectorAll("[data-zoom]").forEach(bt=>bt.onclick=()=>{const pt=P[+bt.dataset.zoom];ch.timeScale().setVisibleLogicalRange({from:pt.r[0]-6,to:d.length+4});$("ch").scrollIntoView({behavior:"smooth",block:"center"})});
+  $("iabtn").onclick=analisarIA;
+  $("askf").onsubmit=e=>{e.preventDefault();conversar($("askq").value)};
+  $("micb").onclick=()=>ouvir("micb",conversar);$("vozc").onchange=()=>{save("voz",$("vozc").checked?"1":"0");if(!$("vozc").checked)calar()};
+  document.querySelectorAll(".sugs [data-q]").forEach(c=>c.onclick=()=>conversar(c.dataset.q));
+  renderChat();
+  setTimeout(()=>rodarBacktest(atual),30);
+  const ck=cacheIA[atual.s+tf+A.quando];if(ck)mostrarIA($("iaout"),ck,true);
   $("inds").onclick=e=>{const bt=e.target.closest("[data-i]");if(!bt)return;ind_on[bt.dataset.i]=!ind_on[bt.dataset.i];save("ind",JSON.stringify(ind_on));desenhar(true)};
   ["banca","risco"].forEach(id=>$(id).oninput=()=>{save(id,$(id).value);calcular()});
   marcarVivo();
@@ -517,6 +776,7 @@ function ligarVivo(){
 async function noticias(b){
   try{const r=await fetch(`https://min-api.cryptocompare.com/data/v2/news/?lang=EN&categories=${encodeURIComponent(b)}`),j=await r.json(),L=(j.Data||[]).slice(0,5);
     if(!L.length||!atual||atual.b!==b)return;
+    atual.news=L.map(n=>`${n.title} (${hora(n.published_on*1000)})`);
     $("nwl").innerHTML=L.map(n=>{const url=/^https:\/\//.test(n.url)?n.url:"#";return`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(n.title)}<br><small>${esc(n.source_info?.name||n.source)} · ${hora(n.published_on*1000)}</small></a>`}).join("");
     $("nw").hidden=false}catch(e){}
 }
@@ -526,20 +786,29 @@ $("tfs").innerHTML=TFS.map(t=>`<button class="chip" data-tf="${t}" aria-pressed=
 $("tfs").onclick=e=>{const b=e.target.closest("[data-tf]");if(!b||rodando)return;tf=b.dataset.tf;save("tf",tf);
   [...$("tfs").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.tf===tf));
   sinais=[];render();if(atual)abrir(atual.s);escanear()};
-$("filt").innerHTML=[["todos","Todos"],["compra","Compra"],["venda","Venda"]].map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filtro}">${t}</button>`).join("");
+$("filt").innerHTML=[["todos","Sinais"],["compra","Compra"],["venda","Venda"],["todas","Todas"]].map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filtro}">${t}</button>`).join("");
 $("filt").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;filtro=b.dataset.f;[...$("filt").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===filtro));render()};
 $("cards").onclick=e=>{const c=e.target.closest("[data-s]");if(c)abrir(c.dataset.s)};
 $("scan").onclick=escanear;
+$("cfg").onclick=abrirAssist;$("ajustes").onclick=abrirCfg;$("fechaA").onclick=fecharAssist;
+$("gsugs").innerHTML=GSUGS.map(q=>`<button type="button" class="chip" data-q="${q}">${q}</button>`).join("");
+$("gsugs").onclick=e=>{const c=e.target.closest("[data-q]");if(c)conversarGeral(c.dataset.q)};
+$("gaskf").onsubmit=e=>{e.preventDefault();conversarGeral($("gaskq").value)};
+$("gmic").onclick=()=>ouvir("gmic",conversarGeral);$("iatop").onclick=iaTop;
+$("iasave").onclick=()=>{save("iakey",$("iakey").value.trim());save("iamodel",$("iamodel").value);save("alertamin",$("alertamin").value);save("iaalerta",$("iaalerta").checked?"1":"0")};
+$("testealerta").onclick=testarAlerta;
 $("voltar").onclick=()=>{document.body.classList.remove("vendo")};
 const aba=t=>{[...$("tabbar").children].forEach(b=>b.setAttribute("aria-current",b.dataset.tab===t))};
-new MutationObserver(()=>aba(document.body.classList.contains("vendo")?"grafico":"sinais")).observe(document.body,{attributes:true,attributeFilter:["class"]});
+new MutationObserver(()=>aba(document.body.classList.contains("assist")?"ia":document.body.classList.contains("vendo")?"grafico":"sinais")).observe(document.body,{attributes:true,attributeFilter:["class"]});
 $("tabbar").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;const t=b.dataset.tab;
+  if(t==="ia"){abrirAssist();return}
+  if(document.body.classList.contains("assist"))fecharAssist();
   if(t==="sinais"){document.body.classList.remove("vendo");scrollTo(0,0);return}
   if(!atual){if(sinais[0])abrir(sinais[0].s);return}
   document.body.classList.add("vendo");
   if(t==="figuras"){const f=document.querySelector(".figs");if(f)f.scrollIntoView({behavior:"smooth"});setTimeout(()=>aba("figuras"),50)}else scrollTo(0,0)};
 const busca=()=>{let v=$("busca").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");if(!v)return;if(!v.endsWith("USDT"))v+="USDT";$("busca").blur();abrir(v)};
-$("abrir").onclick=busca;$("busca").onkeydown=e=>{if(e.key==="Enter")busca()};
+$("abrir").onclick=busca;$("busca").onkeydown=e=>{if(e.key==="Enter")busca()};$("busca").oninput=render;
 $("auto").checked=load("auto","0")==="1";
 $("auto").onchange=()=>{save("auto",$("auto").checked?"1":"0");proxScan=$("auto").checked?Date.now()+AUTO_MIN*60e3:0;$("cd").textContent=""};
 setInterval(()=>{if(!$("auto").checked||!proxScan){return}const r=proxScan-Date.now();if(r<=0&&!rodando){proxScan=0;escanear()}else if(r>0)$("cd").textContent=`${Math.floor(r/60e3)}:${String(Math.floor(r/1e3)%60).padStart(2,"0")}`},1000);
