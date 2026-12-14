@@ -17,17 +17,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Achar a pasta do projeto
+        run: |
+          DIR=.
+          [ -f RadarCripto/package.json ] && DIR=RadarCripto
+          echo "Projeto em: $DIR"
+          echo "PROJ=$DIR" >> "$GITHUB_ENV"
       - name: Instalar dependências
-        run: npm install
+        run: cd "$PROJ" && npm install
       - name: Copiar o app para o Android
-        run: npx cap sync android
+        run: cd "$PROJ" && npx cap sync android
       - name: Compilar APK
         run: |
-          cd android
+          cd "$PROJ/android"
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../RadarCripto.apk
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/RadarCripto.apk"
       - name: Publicar APK para baixar no celular
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
+          name: Radar Cripto v1.0.${{ github.run_number }}
+          files: RadarCripto.apk
