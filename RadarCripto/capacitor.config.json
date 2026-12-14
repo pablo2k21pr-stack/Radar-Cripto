@@ -8,6 +8,9 @@
   "plugins": {
     "LocalNotifications": {
       "iconColor": "#f0b90b"
+    },
+    "CapacitorHttp": {
+      "enabled": true
     }
   }
 }
